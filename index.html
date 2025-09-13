@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBT Awareness - Your Guide to Scholarship Banking</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            color: #4a5568;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 10px;
+        }
+        
+        .nav-tab {
+            padding: 15px 25px;
+            margin: 0 5px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tab.active {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-tab:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .content-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .account-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .account-card.dbt {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .account-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .account-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .account-card li {
+            padding: 8px 0;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .account-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .step-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .step-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step-number {
+            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .quiz-container {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #8b4513;
+        }
+        
+        .quiz-options {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .quiz-option {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+        
+        .quiz-option:hover {
+            background: #f0f8ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .quiz-option.correct {
+            background: #d4edda;
+            border: 2px solid #28a745;
+        }
+        
+        .quiz-option.incorrect {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+        }
+        
+        .checker-tool {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        
+        .input-group {
+            margin: 20px 0;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #4a5568;
+        }
+        
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .info-icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 20px;
+            font-size: 14px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .nav-tab {
+                margin: 5px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 DBT Awareness Portal</h1>
+            <p>Your Complete Guide to Scholarship Banking & Direct Benefit Transfer</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('learn')">📚 Learn</button>
+            <button class="nav-tab" onclick="showSection('compare')">⚖️ Compare</button>
+            <button class="nav-tab" onclick="showSection('check')">🔍 Check Status</button>
+            <button class="nav-tab" onclick="showSection('steps')">📋 Enable DBT</button>
+            <button class="nav-tab" onclick="showSection('quiz')">🧠 Quiz</button>
+        </div>
+        
+        <!-- Learn Section -->
+        <div id="learn" class="content-section active">
+            <h2>🎯 What You Need to Know</h2>
+            
+            <div style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); padding: 25px; border-radius: 15px; margin: 20px 0;">
+                <h3>🤔 Why Should You Care?</h3>
+                <p style="font-size: 1.1rem; line-height: 1.6;">As a student, you're eligible for various scholarships and government benefits. But did you know that having an Aadhaar-linked bank account doesn't automatically mean you can receive these benefits? You need a DBT-enabled account!</p>
+            </div>
+            
+            <h3>🏦 Understanding Bank Account Types</h3>
+            
+            <div class="comparison-grid">
+                <div class="account-card">
+                    <h3>🔗 Aadhaar-Linked Account</h3>
+                    <ul>
+                        <li>Basic linking for identification</li>
+                        <li>Used for KYC verification</li>
+                        <li>Cannot receive scholarships directly</li>
+                        <li>Most students have this</li>
+                        <li>Good for regular banking</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-weight: bold;">❌ NOT sufficient for scholarships!</p>
+                </div>
+                
+                <div class="account-card dbt">
+                    <h3>💰 DBT-Enabled Account</h3>
+                    <ul>
+                        <li>Specially configured for benefits</li>
+                        <li>Can receive scholarships directly</li>
+                        <li>Faster fund transfer</li>
+                        <li>Government subsidy eligible</li>
+                        <li>Transparent tracking</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-weight: bold;">✅ Required for scholarships!</p>
+                </div>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                <h3>💡 Key Insight</h3>
+                <p style="font-size: 1.1rem;">Think of it like this: Aadhaar-linking is like having a passport - it proves who you are. DBT-enabling is like having a special visa - it allows you to receive specific benefits!</p>
+            </div>
+        </div>
+        
+        <!-- Compare Section -->
+        <div id="compare" class="content-section">
+            <h2>⚖️ Detailed Comparison</h2>
+            
+            <table style="width: 100%; border-collapse: collapse; margin: 20px 0; background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                <thead>
+                    <tr style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                        <th style="padding: 20px; text-align: left;">Feature</th>
+                        <th style="padding: 20px; text-align: left;">Aadhaar-Linked</th>
+                        <th style="padding: 20px; text-align: left;">DBT-Enabled</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 15px; border-bottom: 1px solid #eee; font-weight: bold;">Purpose</td>
+                        <td style="padding: 15px; border-bottom: 1px solid #eee;">Identity verification</td>
+                        <td style="padding: 15px; border-bottom: 1px solid #eee;">Benefit transfer</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px; border-bottom: 1px solid #eee; font-weight: bold;">Scholarship Receipt</td>
+                        <td style="padding: 15px; border-bottom: 1px solid #eee;">❌ No</td>
+                        <td style="padding: 15px; border-bottom: 1px solid #eee;">✅ Yes</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px; border-bottom: 1px solid #eee; font-weight: bold;">Government Benefits</td>
+                        <td style="padding: 15px; border-bottom: 1px solid #eee;">❌ Limited</td>
+                        <td style="padding: 15px; border-bottom: 1px solid #eee;">✅ Full access</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px; border-bottom: 1px solid #eee; font-weight: bold;">Transfer Speed</td>
+                        <td style="padding: 15px; border-bottom: 1px solid #eee;">Normal</td>
+                        <td style="padding: 15px; border-bottom: 1px solid #eee;">Faster</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px; font-weight: bold;">Tracking</td>
+                        <td style="padding: 15px;">Basic</td>
+                        <td style="padding: 15px;">Advanced</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); padding: 25px; border-radius: 15px; margin: 20px 0;">
+                <h3>🎯 Real-World Impact</h3>
+                <p><strong>Scenario:</strong> Rahul has an Aadhaar-linked account but missed out on a ₹50,000 scholarship because his account wasn't DBT-enabled. Priya, with a DBT-enabled account, received her scholarship within 3 days of approval!</p>
+            </div>
+        </div>
+        
+        <!-- Check Status Section -->
+        <div id="check" class="content-section">
+            <h2>🔍 Check Your Account Status</h2>
+            
+            <div class="checker-tool">
+                <h3>🏦 Account Status Checker</h3>
+                <p>Use this tool to understand your current account status and what you need to do next.</p>
+                
+                <div class="input-group">
+                    <label>Select your bank:</label>
+                    <select id="bankSelect">
+                        <option value="">Choose your bank...</option>
+                        <option value="sbi">State Bank of India</option>
+                        <option value="hdfc">HDFC Bank</option>
+                        <option value="icici">ICICI Bank</option>
+                        <option value="axis">Axis Bank</option>
+                        <option value="pnb">Punjab National Bank</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label>Account Number (last 4 digits only):</label>
+                    <input type="text" id="accountNumber" placeholder="XXXX" maxlength="4">
+                </div>
+                
+                <div class="input-group">
+                    <label>Is your Aadhaar linked to this account?</label>
+                    <select id="aadhaarLinked">
+                        <option value="">Select...</option>
+                        <option value="yes">Yes, confirmed</option>
+                        <option value="unsure">Not sure</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label>Have you received any government benefits in this account?</label>
+                    <select id="benefitsReceived">
+                        <option value="">Select...</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                        <option value="unsure">Not sure</option>
+                    </select>
+                </div>
+                
+                <button class="btn" onclick="checkAccountStatus()">Check Status</button>
+                
+                <div id="statusResult" style="margin-top: 20px;"></div>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                <h3>🔗 Official Verification Methods</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: 10px 0;">• Visit your bank's website or mobile app</li>
+                    <li style="padding: 10px 0;">• Call your bank's customer service</li>
+                    <li style="padding: 10px 0;">• Visit the nearest branch</li>
+                    <li style="padding: 10px 0;">• Check DBT portal: dbtbharat.gov.in</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Steps Section -->
+        <div id="steps" class="content-section">
+            <h2>📋 How to Enable DBT</h2>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            
+            <div class="step-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>🏦 Visit Your Bank</h3>
+                    <p>Go to your bank branch with necessary documents. Most banks can enable DBT on the spot.</p>
+                    <ul style="margin-top: 15px; list-style: none;">
+                        <li>• Bank passbook</li>
+                        <li>• Aadhaar card</li>
+                        <li>• PAN card</li>
+                        <li>• College ID</li>
+                    </ul>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>📝 Fill DBT Form</h3>
+                    <p>Request and fill the DBT enablement form. Bank staff will help you with this process.</p>
+                    <ul style="margin-top: 15px; list-style: none;">
+                        <li>• Specify scholarship purpose</li>
+                        <li>• Provide Aadhaar details</li>
+                        <li>• Sign authorization</li>
+                    </ul>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>⏰ Wait for Confirmation</h3>
+                    <p>Bank will process your request within 2-3 working days. You'll receive SMS confirmation.</p>
+                    <ul style="margin-top: 15px; list-style: none;">
+                        <li>• SMS notification</li>
+                        <li>• Updated passbook</li>
+                        <li>• DBT reference number</li>
+                    </ul>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>✅ Verify Status</h3>
+                    <p>Check your DBT status online and start applying for scholarships with confidence!</p>
+                    <ul style="margin-top: 15px; list-style: none;">
+                        <li>• Check dbtbharat.gov.in</li>
+                        <li>• Apply for scholarships</li>
+                        <li>• Track benefit transfers</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); padding: 25px; border-radius: 15px; margin: 20px 0;">
+                <h3>💰 Bank-Specific Information</h3>
+                <div id="bankSpecificInfo">
+                    <p>Select a bank above to see specific instructions and contact information.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quiz Section -->
+        <div id="quiz" class="content-section">
+            <h2>🧠 Test Your Knowledge</h2>
+            
+            <div class="quiz-container" id="quizContainer">
+                <div class="quiz-question" id="questionText">
+                    Which type of account is required to receive government scholarships?
+                </div>
+                <div class="quiz-options" id="optionsContainer">
+                    <button class="quiz-option" onclick="selectAnswer(this, false)">Aadhaar-linked account</button>
+                    <button class="quiz-option" onclick="selectAnswer(this, true)">DBT-enabled account</button>
+                    <button class="quiz-option" onclick="selectAnswer(this, false)">Any bank account</button>
+                    <button class="quiz-option" onclick="selectAnswer(this, false)">Savings account only</button>
+                </div>
+                <div id="quizFeedback" style="margin-top: 20px;"></div>
+            </div>
+            
+            <div style="text-align: center; margin: 20px 0;">
+                <button class="btn" onclick="nextQuestion()">Next Question</button>
+                <button class="btn" onclick="resetQuiz()" style="margin-left: 10px;">Start Over</button>
+            </div>
+            
+            <div id="quizScore" style="text-align: center; font-size: 1.2rem; font-weight: bold; margin: 20px 0;"></div>
+        </div>
+    </div>
+    
+    <script>
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+        
+        const questions = [
+            {
+                question: "Which type of account is required to receive government scholarships?",
+                options: ["Aadhaar-linked account", "DBT-enabled account", "Any bank account", "Savings account only"],
+                correct: 1,
+                explanation: "DBT-enabled accounts are specifically configured to receive government benefits and scholarships."
+            },
+            {
+                question: "What does DBT stand for?",
+                options: ["Digital Bank Transfer", "Direct Benefit Transfer", "Data Base Transaction", "Deposit Benefit Transfer"],
+                correct: 1,
+                explanation: "DBT stands for Direct Benefit Transfer, a system for direct transfer of government benefits to beneficiaries."
+            },
+            {
+                question: "Can you receive scholarships with just an Aadhaar-linked account?",
+                options: ["Yes, always", "No, never", "Sometimes", "Only small amounts"],
+                correct: 1,
+                explanation: "Aadhaar-linked accounts cannot receive government scholarships. You need a DBT-enabled account."
+            },
+            {
+                question: "How long does it typically take to enable DBT on your account?",
+                options: ["Same day", "2-3 working days", "1 week", "1 month"],
+                correct: 1,
+                explanation: "Most banks process DBT enablement requests within 2-3 working days."
+            },
+            {
+                question: "What is the main advantage of DBT-enabled accounts?",
+                options: ["Higher interest rates", "Direct government benefit transfer", "No minimum balance", "Free ATM transactions"],
+                correct: 1,
+                explanation: "The main advantage is the ability to directly receive government benefits and scholarships."
+            }
+        ];
+        
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected section and activate tab
+            document.getElementById(sectionName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function checkAccountStatus() {
+            const bank = document.getElementById('bankSelect').value;
+            const aadhaarLinked = document.getElementById('aadhaarLinked').value;
+            const benefitsReceived = document.getElementById('benefitsReceived').value;
+            const resultDiv = document.getElementById('statusResult');
+            
+            if (!bank || !aadhaarLinked || !benefitsReceived) {
+                resultDiv.innerHTML = '<div class="alert alert-warning">Please fill all fields to check your status.</div>';
+                return;
+            }
+            
+            let result = '';
+            
+            if (aadhaarLinked === 'no') {
+                result = '<div class="alert alert-danger"><strong>❌ Action Required:</strong> Your Aadhaar is not linked. Visit your bank immediately to link Aadhaar first, then enable DBT.</div>';
+            } else if (aadhaarLinked === 'yes' && benefitsReceived === 'yes') {
+                result = '<div class="alert alert-success"><strong>✅ Great!</strong> Your account appears to be DBT-enabled. You should be able to receive scholarships.</div>';
+            } else if (aadhaarLinked === 'yes' && benefitsReceived === 'no') {
+                result = '<div class="alert alert-warning"><strong>⚠️ Likely Not DBT-Enabled:</strong> Your Aadhaar is linked but you may need to enable DBT. Visit your bank to confirm and enable DBT.</div>';
+            } else {
+                result = '<div class="alert alert-warning"><strong>🤔 Uncertain Status:</strong> We recommend visiting your bank to check both Aadhaar linking and DBT enablement status.</div>';
+            }
+            
+            resultDiv.innerHTML = result;
+        }
+        
+        function selectAnswer(button, isCorrect) {
+            if (answered) return;
+            
+            answered = true;
+            const buttons = document.querySelectorAll('.quiz-option');
+            
+            buttons.forEach(btn => {
+                btn.style.pointerEvents = 'none';
+                if (btn === button) {
+                    btn.classList.add(isCorrect ? 'correct' : 'incorrect');
+                } else if (btn.textContent === questions[currentQuestion].options[questions[currentQuestion].correct]) {
+                    btn.classList.add('correct');
+                }
+            });
+            
+            if (isCorrect) {
+                score++;
+                document.getElementById('quizFeedback').innerHTML = 
+                    '<div class="alert alert-success"><strong>✅ Correct!</strong> ' + questions[currentQuestion].explanation + '</div>';
+            } else {
+                document.getElementById('quizFeedback').innerHTML = 
+                    '<div class="alert alert-danger"><strong>❌ Incorrect.</strong> ' + questions[currentQuestion].explanation + '</div>';
+            }
+            
+            updateScore();
+        }
+        
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion >= questions.length) {
+                showFinalScore();
+                return;
+            }
+            
+            loadQuestion();
+        }
+        
+        function loadQuestion() {
+            answered = false;
+            const question = questions[currentQuestion];
+            
+            document.getElementById('questionText').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'quiz-option';
+                button.textContent = option;
+                button.onclick = () => selectAnswer(button, index === question.correct);
+                optionsContainer.appendChild(button);
+            });
+            
+            document.getElementById('quizFeedback').innerHTML = '';
+        }
+        
+        function showFinalScore() {
+            const percentage = Math.round((score / questions.length) * 100);
+            let message = '';
+            let alertClass = '';
+            
+            if (percentage >= 80) {
+                message = '🎉 Excellent! You understand DBT very well!';
+                alertClass = 'alert-success';
+            } else if (percentage >= 60) {
+                message = '👍 Good job! You have a solid understanding.';
+                alertClass = 'alert-success';
+            } else {
+                message = '📚 Keep learning! Review the materials and try again.';
+                alertClass = 'alert-warning';
+            }
+            
+            document.getElementById('quizContainer').innerHTML = `
+                <div class="alert ${alertClass}">
+                    <h3>${message}</h3>
+                    <p style="font-size: 1.2rem; margin: 15px 0;">
+                        Your Score: <strong>${score}/${questions.length} (${percentage}%)</strong>
+                    </p>
+                    <p>Understanding DBT is crucial for accessing scholarships and government benefits. Keep this knowledge handy!</p>
+                </div>
+            `;
+        }
+        
+        function resetQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            
+            document.getElementById('quizContainer').innerHTML = `
+                <div class="quiz-question" id="questionText"></div>
+                <div class="quiz-options" id="optionsContainer"></div>
+                <div id="quizFeedback" style="margin-top: 20px;"></div>
+            `;
+            
+            loadQuestion();
+            updateScore();
+        }
+        
+        function updateScore() {
+            document.getElementById('quizScore').textContent = 
+                `Question ${currentQuestion + 1} of ${questions.length} | Score: ${score}/${currentQuestion + (answered ? 1 : 0)}`;
+        }
+        
+        // Bank-specific information
+        const bankInfo = {
+            sbi: {
+                name: "State Bank of India",
+                phone: "1800-425-3800",
+                website: "onlinesbi.sbi",
+                process: "Visit any SBI branch with Aadhaar and account details. SBI has simplified DBT enablement process.",
+                documents: ["Aadhaar Card", "Account Passbook", "Mobile Number for OTP"]
+            },
+            hdfc: {
+                name: "HDFC Bank",
+                phone: "1800-202-6161",
+                website: "hdfcbank.com",
+                process: "Use HDFC mobile app or visit branch. Online DBT enablement available for existing customers.",
+                documents: ["Aadhaar Card", "Debit Card", "Registered Mobile Number"]
+            },
+            icici: {
+                name: "ICICI Bank",
+                phone: "1800-200-3344",
+                website: "icicibank.com",
+                process: "Enable through iMobile app or visit branch. ICICI offers instant DBT enablement for verified accounts.",
+                documents: ["Aadhaar Card", "Account Number", "Registered Email ID"]
+            },
+            axis: {
+                name: "Axis Bank",
+                phone: "1800-419-5959",
+                website: "axisbank.com",
+                process: "Visit Axis Bank branch or use mobile banking. Staff will guide you through DBT form filling.",
+                documents: ["Aadhaar Card", "Account Passbook", "PAN Card"]
+            },
+            pnb: {
+                name: "Punjab National Bank",
+                phone: "1800-180-2222",
+                website: "pnbindia.in",
+                process: "Visit PNB branch with required documents. PNB processes DBT requests within 24-48 hours.",
+                documents: ["Aadhaar Card", "Account Passbook", "Identity Proof"]
+            }
+        };
+        
+        // Update bank-specific info when bank is selected
+        document.getElementById('bankSelect').addEventListener('change', function() {
+            const selectedBank = this.value;
+            const infoDiv = document.getElementById('bankSpecificInfo');
+            
+            if (selectedBank && bankInfo[selectedBank]) {
+                const bank = bankInfo[selectedBank];
+                infoDiv.innerHTML = `
+                    <div style="background: white; padding: 20px; border-radius: 10px; margin: 10px 0;">
+                        <h4 style="color: #667eea; margin-bottom: 15px;">📞 ${bank.name}</h4>
+                        <p><strong>Customer Care:</strong> ${bank.phone}</p>
+                        <p><strong>Website:</strong> ${bank.website}</p>
+                        <p><strong>Process:</strong> ${bank.process}</p>
+                        <div style="margin-top: 15px;">
+                            <strong>Required Documents:</strong>
+                            <ul style="margin: 10px 0; padding-left: 20px;">
+                                ${bank.documents.map(doc => `<li>${doc}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            } else if (selectedBank === 'other') {
+                infoDiv.innerHTML = `
+                    <div style="background: white; padding: 20px; border-radius: 10px; margin: 10px 0;">
+                        <h4 style="color: #667eea; margin-bottom: 15px;">🏦 Other Banks</h4>
+                        <p>For other banks, follow these general steps:</p>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>Contact your bank's customer service</li>
+                            <li>Visit the nearest branch with Aadhaar and account documents</li>
+                            <li>Request DBT enablement form</li>
+                            <li>Submit form with required documents</li>
+                            <li>Wait for confirmation SMS/email</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>Common Documents Needed:</strong> Aadhaar Card, Account Passbook, Mobile Number, Email ID</p>
+                    </div>
+                `;
+            } else {
+                infoDiv.innerHTML = '<p>Select a bank above to see specific instructions and contact information.</p>';
+            }
+        });
+        
+        // Initialize progress bar animation
+        function updateProgress() {
+            const sections = ['learn', 'compare', 'check', 'steps'];
+            const currentSection = document.querySelector('.content-section.active').id;
+            const currentIndex = sections.indexOf(currentSection);
+            const progress = ((currentIndex + 1) / sections.length) * 100;
+            
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadQuestion();
+            updateScore();
+            updateProgress();
+            
+            // Add smooth scrolling for better UX
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    setTimeout(updateProgress, 100);
+                    
+                    // Smooth scroll to top when switching sections
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Add tooltips for better understanding
+            const tooltipElements = document.querySelectorAll('.info-icon');
+            tooltipElements.forEach(element => {
+                element.addEventListener('mouseenter', function() {
+                    // Add tooltip functionality here if needed
+                });
+            });
+        });
+        
+        // Add some interactive elements
+        function showAlert(message, type = 'info') {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.innerHTML = message;
+            alertDiv.style.position = 'fixed';
+            alertDiv.style.top = '20px';
+            alertDiv.style.right = '20px';
+            alertDiv.style.zIndex = '1000';
+            alertDiv.style.minWidth = '300px';
+            
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+        
+        // Add success animations
+        function celebrateSuccess() {
+            // Simple celebration animation
+            const celebration = document.createElement('div');
+            celebration.innerHTML = '🎉';
+            celebration.style.position = 'fixed';
+            celebration.style.top = '50%';
+            celebration.style.left = '50%';
+            celebration.style.fontSize = '4rem';
+            celebration.style.zIndex = '1000';
+            celebration.style.animation = 'bounce 1s ease-out';
+            
+            document.body.appendChild(celebration);
+            
+            setTimeout(() => {
+                celebration.remove();
+            }, 1000);
+        }
+        
+        // Add CSS animation for celebration
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {
+                    transform: translate(-50%, -50%) translateY(0);
+                }
+                40% {
+                    transform: translate(-50%, -50%) translateY(-30px);
+                }
+                60% {
+                    transform: translate(-50%, -50%) translateY(-15px);
+                }
+            }
+            
+            .fade-in {
+                animation: fadeIn 0.5s ease-in;
+            }
+            
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            
+            .pulse {
+                animation: pulse 2s infinite;
+            }
+            
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
